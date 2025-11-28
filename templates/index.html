@@ -1,0 +1,32 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Movie Library</p>
+      <h1>Starte deine persönliche Sammlung</h1>
+      <p class="lede">Lege Nutzer an, sammle Lieblingsfilme und halte Bewertungen, Genres und Poster fest.</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ url_for('list_users') }}">Nutzer ansehen</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <p class="muted">Tipp</p>
+      <p class="hero-note">Mit dem OMDb-API-Key fügen wir Poster, Plot und IDs automatisch hinzu.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Neu</p>
+        <h2>Nutzer anlegen</h2>
+      </div>
+    </div>
+    <form method="post" action="{{ url_for('create_user') }}" class="form">
+      <label for="username">Name</label>
+      <input type="text" id="username" name="username" required />
+      <button type="submit" class="btn">Anlegen</button>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="error-page">
+    <h1 class="error-code">404</h1>
+    <p class="error-message">Die angeforderte Seite wurde nicht gefunden.</p>
+    <a class="btn" href="{{ url_for('index') }}">Zur Startseite</a>
+  </section>
+{% endblock %}

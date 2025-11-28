@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Film bearbeiten</h2>
+
+  <form method="post" action="{{ url_for('update_movie', user_id=user.id, movie_id=movie.id) }}" class="form">
+    <label for="title">Titel</label>
+    <input id="title" name="title" type="text" value="{{ movie.title }}" required />
+
+    <label for="year">Jahr</label>
+    <input id="year" name="year" type="text" value="{{ movie.year or '' }}" />
+
+    <label for="rating">Rating (0-10)</label>
+    <input id="rating" name="rating" type="number" step="0.1" min="0" max="10" value="{{ movie.rating or '' }}" />
+
+    <label for="imdb_id">IMDB ID</label>
+    <input id="imdb_id" name="imdb_id" type="text" value="{{ movie.imdb_id or '' }}" />
+
+    <label for="poster">Poster URL</label>
+    <input id="poster" name="poster" type="url" value="{{ movie.poster or '' }}" />
+
+    <label for="plot">Zusammenfassung</label>
+    <textarea id="plot" name="plot" rows="5">{{ movie.plot or '' }}</textarea>
+
+    <div class="actions">
+      <button type="submit" class="btn">Speichern</button>
+      <a class="btn ghost" href="{{ url_for('list_movies', user_id=user.id) }}">Abbrechen</a>
+    </div>
+  </form>
+{% endblock %}

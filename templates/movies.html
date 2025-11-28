@@ -1,0 +1,61 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+  <section class="panel">
+    <div class="panel-head toolbar">
+      <div class="toolbar-title">
+        <p class="eyebrow">Sammlung</p>
+        <h2>Filme von {{ user.username }}</h2>
+        <div class="toolbar-actions">
+          <a class="back-link" href="{{ url_for('index') }}">&larr; Zur&uuml;ck zur Nutzerliste</a>
+          <form method="post" action="{{ url_for('delete_user', user_id=user.id) }}" onsubmit="return confirm('Diesen Nutzer und alle Filme löschen?') && confirm('Sicher? Dieser Schritt kann nicht rückgängig gemacht werden.');">
+            <button type="submit" class="ghost-btn danger">Nutzer löschen</button>
+          </form>
+        </div>
+      </div>
+      <form method="post" action="{{ url_for('add_movie', user_id=user.id) }}" class="form inline">
+        <input type="text" name="title" placeholder="Filmtitel" required />
+        <input type="text" name="year" placeholder="Jahr">
+        <input type="text" name="genre" placeholder="Genre">
+        <input type="number" step="0.1" name="rating" placeholder="Rating">
+        <button type="submit">Hinzuf&uuml;gen</button>
+      </form>
+    </div>
+  </section>
+
+  {% if movies %}
+    <ul class="cards">
+      {% for m in movies %}
+        <li class="card">
+          <div class="media">
+            {% if m.poster and m.poster != 'N/A' %}
+              <img src="{{ m.poster }}" alt="Poster von {{ m.title }}">
+            {% else %}
+              <div class="placeholder">Kein Poster</div>
+            {% endif %}
+          </div>
+          <div class="content">
+            <h3>{{ m.title }}{% if m.year %} ({{ m.year }}){% endif %}</h3>
+            {% if m.genre %}<p><strong>Genre:</strong> {{ m.genre }}</p>{% endif %}
+            {% if m.rating %}<p><strong>Rating:</strong> {{ m.rating }}</p>{% endif %}
+            {% if m.imdb_id %}<p><strong>IMDB:</strong> {{ m.imdb_id }}</p>{% endif %}
+            {% if m.plot %}<p class="plot">{{ m.plot }}</p>{% endif %}
+
+            <div class="actions">
+              <a class="btn ghost" href="{{ url_for('edit_movie', user_id=user.id, movie_id=m.id) }}">Bearbeiten</a>
+              <form method="post" action="{{ url_for('update_movie', user_id=user.id, movie_id=m.id) }}" class="inline-action">
+                <input type="number" step="0.1" min="0" max="10" name="rating" placeholder="Rating 0-10" value="{{ m.rating or '' }}" required>
+                <button type="submit" class="ghost-btn">Rating speichern</button>
+              </form>
+              <form method="post" action="{{ url_for('delete_movie', user_id=user.id, movie_id=m.id) }}" onsubmit="return confirm('Diesen Film l&ouml;schen?');">
+                <button type="submit" class="danger">L&ouml;schen</button>
+              </form>
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Keine Filme vorhanden. F&uuml;ge oben einen Titel hinzu.</p>
+  {% endif %}
+{% endblock %}

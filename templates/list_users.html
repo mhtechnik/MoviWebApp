@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Übersicht</p>
+        <h2>Nutzer</h2>
+      </div>
+    </div>
+    {% if users %}
+      <ul class="card-grid">
+        {% for user in users %}
+          <li class="mini-card">
+            <div>
+              <p class="muted">Nutzer</p>
+              <h3>{{ user.username }}</h3>
+            </div>
+            <div class="mini-actions">
+              <a class="btn ghost" href="{{ url_for('list_movies', user_id=user.id) }}">Filme ansehen</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">Noch keine Nutzer vorhanden.</p>
+    {% endif %}
+  </section>
+{% endblock %}
